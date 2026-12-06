@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✧ tyler site ✧</title>
+  <style>
+    /* basic retro reset and font styling */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Courier New", Courier, monospace, sans-serif;
+    }
+
+    /* 2000s tiled pixel background style */
+    body {
+      background-color: #e2f9f0; /* pastel green baseline */
+      background-image: 
+        linear-gradient(90deg, #d2f5e7 1px, transparent 1px),
+        linear-gradient(#d2f5e7 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #0b2240; /* accessible dark blue text */
+      padding: 15px;
+      line-height: 1.4;
+    }
+
+    /* center main container with hard y2k 3d borders */
+    #main-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 4px double #4a90e2; /* sky blue accent border */
+      box-shadow: 6px 6px 0px #8ccba1; /* pastel green hard block shadow */
+      padding: 15px;
+    }
+
+    /* responsive flex layout for old school sidebar + main columns */
+    .web-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .web-layout {
+        flex-direction: row;
+      }
+      
+      .sidebar {
+        width: 250px;
+        flex-shrink: 0;
+      }
+
+      .content-area {
+        flex-grow: 1;
+      }
+    }
+
+    /* vintage header block */
+    header {
+      background: #4a90e2; /* high contrast sky blue */
+      color: #ffffff;
+      border: 3px ridge #a3e4c9;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 15px;
+      box-shadow: inset -2px -2px 0px #0b2240;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      text-shadow: 2px 2px #0b2240;
+      letter-spacing: 1px;
+    }
+
+    /* old internet scrolling ticker */
+    .news-ticker {
+      background: #eaffee;
+      border: 1px solid #4a90e2;
+      padding: 5px;
+      margin-bottom: 15px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    /* content box wrapper for panels */
+    .retro-box {
+      background: #f4fbf7; /* soft green tint */
+      border: 2px solid #4a90e2;
+      margin-bottom: 15px;
+      padding: 12px;
+      box-shadow: 3px 3px 0px #0b2240;
+    }
+
+    .retro-box h2 {
+      font-size: 1.1rem;
+      background: #a3e4c9; /* pastel green header block */
+      color: #0b2240;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+      border-bottom: 2px dashed #4a90e2;
+      display: inline-block;
+    }
+
+    /* vintage midi music simulator panel */
+    .midi-player {
+      background: #2b3a4a;
+      color: #a3e4c9;
+      padding: 8px;
+      border: 2px inset #ffffff;
+      font-size: 0.8rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .midi-controls button {
+      background: #4a90e2;
+      color: white;
+      border: 1px solid white;
+      padding: 2px 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* deviantart inspired stamp layout grid */
+    .stamp-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 15px 0;
+    }
+
+    /* true deviantart style stamp design scaled down */
+    .da-stamp {
+      width: 99px;
+      height: 56px;
+      background: #ffffff;
+      border: 3px dotted #4a90e2; /* classic stamp border holes */
+      outline: 1px solid #0b2240;
+      padding: 2px;
+      font-size: 0.55rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 2px 2px 2px rgba(0,0,0,0.15);
+      font-weight: bold;
+      color: #0b2240;
+    }
+
+    .da-stamp span {
+      background: rgba(255,255,255,0.85);
+      padding: 1px 2px;
+      border: 1px solid #4a90e2;
+    }
+
+    .stamp-credit {
+  font-size: 0.45rem; /* shrunk text size down further for micro pixel appearance */
+  color: #0b2240;
+  background: #a3e4c9;
+  padding: 1px 4px;
+  border: 1px solid #4a90e2;
+  max-width: 99px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+
+    /* responsive image wrapper to stop overflow on mobile devices */
+    .scientist-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .image-card {
+      text-align: center;
+      background: #ffffff;
+      border: 1px dashed #4a90e2;
+      padding: 10px;
+    }
+
+    .scientist-img {
+      max-width: 100%;
+      height: auto;
+      max-height: 280px;
+      border: 2px solid #0b2240;
+      image-rendering: pixelated; /* enhances classic retro look */
+    }
+
+    /* simulated 2000s blink element using animation */
+    .retro-blink {
+      animation: blinker 1s linear infinite;
+      color: #ff4500;
+      font-weight: bold;
+    }
+
+    @keyframes blinker {
+      50% { opacity: 0; }
+    }
+
+    /* simple retro list navigation */
+    .retro-links list {
+      list-style-type: none;
+    }
+
+    .retro-links li {
+      margin-bottom: 6px;
+    }
+
+    .retro-links a {
+      color: #4a90e2;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    .retro-links a:hover {
+      background-color: #a3e4c9;
+      color: #0b2240;
+    }
+
+    /* classic ascii divider styling */
+    .divider {
+      text-align: center;
+      letter-spacing: 5px;
+      margin: 10px 0;
+      color: #4a90e2;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- primary shell holding everything -->
+  <div id="main-container">
+    
+    <!-- header banner -->
+    <header>
+      <h1>★ tyler tylab ✩ ₊˚💻⊹♡ ٩(ˊᗜˋ*)و‧₊˚♡ ★</h1>
+      <p> i like computers and biotech and materials and robots, this is my personal website </p>
+    </header>
+
+    <!-- nostalgic scrolling alert banner -->
+    <div class="news-ticker">
+      <marquee scrollamount="4">✦ SYSTEM UPDATE: i'm getting my b.s.e. in cs + bioengineering @ princeton!! ✦ still deciding on my second minor... stats + ml, robotics, or materials? ✦ </marquee>
+    </div>
+
+    <!-- layout distribution engine for dynamic devices -->
+    <div class="web-layout">
+      
+      <!-- left rail column on computer displays / shifts top on phone viewports -->
+      <aside class="sidebar">
+
+        <div class="retro-box">
+          <h2>☣ access panel</h2>
+          <ul class="retro-links" style="list-style: none; padding-left: 5px;">
+            <li><a href="#about">» about the lab</a></li>
+            <li><a href="#stuff">» precious projects </a></li>
+            <li><a href="#stamps">» stamp collection</a></li>
+            <li><a href="#guestbook">» sign guestbook</a></li>
+          </ul>
+        </div>
+
+        <div class="retro-box" style="text-align: center;">
+          <p class="retro-blink">⚡ ONLINE STATUS ⚡</p>
+          <p style="font-size: 0.8rem; margin-top: 5px;">mainframe temperature: <strong>optimal</strong></p>
+        </div>
+
+        <!-- friend sites button linkage grid -->
+<div class="retro-box" style="text-align: center; margin-top: 15px;">
+  <h2>⚗️ friend sites :></h2>
+  <p style="font-size: 0.75rem; margin-bottom: 10px; text-align: left;">cool friends:</p>
+  
+  <!-- yeab webcomic destination button node -->
+  <a href="https://yeabwhatacoolstory.neocities.org/" target="_blank"><img src="https://yeabwhatacoolstory.neocities.org/button.png"></a>
+</div>
+
+
+      </aside>
+
+      <!-- main technical presentation canvas -->
+      <main class="content-area">
+        
+        <div class="retro-box" id="about">
+          <h2>🛠️ project logs: overview</h2>
+          <p>i love projects</p>
+          <p>i will finish this soon</p>
+          <div class="divider">x-o-x-o-x</div>
+        </div>
+
+        <div class="retro-box" id="stuff">
+          <h2>🧪 inspo lab</h2>
+          <div class="scientist-showcase">
+            
+            <!-- capsule corp chief scientist bulma -->
+            <div class="image-card">
+              <h3>dr. hello kitty</h3>
+              <p style="font-size: 0.8rem; margin-bottom: 8px;">department: sanrio</p>
+              <img src="https://i.pinimg.com/564x/b5/46/19/b54619a9647be06620d04ea807db3845.jpg" alt="hello kitty" class="scientist-img">
+            </div>
+
+          
+            <!-- android 21 laboratory research profile -->
+            <div class="image-card">
+              <h3>android 21 (lab coat)</h3>
+              <p style="font-size: 0.8rem; margin-bottom: 8px;">department: dbfz</p>
+              <img src="https://s1.zerochan.net/Android.21.600.2192598.jpg" alt="Android 21 wearing her professional science lab coat" class="scientist-img">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- deviantart stamp grid display -->
+        <div class="retro-box" id="stamps">
+          <h2>💮 stamps gallery</h2>
+          <p style="font-size: 0.75rem; margin-bottom: 8px;">copy and paste these to decorate your profile!</p>
+          
+          <div class="stamp-grid">
+            <!-- replace the content inside your <div class="stamp-grid">...</div> block with this code -->
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/2YNG7bNr/5-13-10-4eraserheadstamp.gif" alt="animated pixel art stamp showing an eraserhead film graphic configuration panel">
+  </div>
+  <span class="stamp-credit">by 5_13_10_4</span>
+</div>
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/20GyH8Qf/believeinyou.jpg" alt="pixel text layout graphic reading please believe in yourself cause i believe in you">
+  </div>
+  <span class="stamp-credit">by katamariluv</span>
+</div>
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/wZ7vc7R6/slyeagle-science-is-not-infallible.png" alt="pixel art stamp reading science is not infallible">
+  </div>
+  <span class="stamp-credit">by slyeagle</span>
+</div>
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/xqrwjSWK/gijinkaz-stamp-002-toast.png" alt="cute animated pixel art stamp displaying a small piece of warm dynamic toast">
+  </div>
+  <span class="stamp-credit">by gijinkaz</span>
+</div>
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/RprNdxg8/Mel-Rosey.gif" alt="animated glittering pink interface card reading i love my imagination">
+  </div>
+  <span class="stamp-credit">by Mel-Rosey</span>
+</div>
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/pBwYmFjy/mindtype.gif" alt="glowing retro computer box animation reading i wish i could type with my mind">
+  </div>
+  <span class="stamp-credit">by fear-the-brilliance</span>
+</div>
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/rGHzXJhr/phantompanther-So-Many-Ideas.gif" alt="sparkling computing display reading so many ideas flashing rapidly">
+  </div>
+  <span class="stamp-credit">by phantompanther</span>
+</div>
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/whmyGmND/puniplush-Death-Grips.png" alt="bold alternative geometric band logo emblem reading death grips">
+  </div>
+  <span class="stamp-credit">by puniplush</span>
+</div>
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/ch4tDT5N/Tontoramusicdraw.gif" alt="animated pixel art stamp that says i listen to music while i draw">
+  </div>
+  <span class="stamp-credit">by tontora</span>
+</div>
+
+<div class="stamp-item">
+  <div class="da-stamp">
+    <img src="https://i.ibb.co/KjsNtXRv/Spark-Lum-learn-something-new-stamp.png" alt="you learn something new every day stamp">
+  </div>
+  <span class="stamp-credit">by Spark-Lum</span>
+</div>
+
+          </div>
+        </div>
+
+<!-- ■ place this html container where you want the guestbook to appear ■ -->
+<div class="retro-box" id="guestbook">
+  <h2>📝 laboratory guestbook</h2>
+  <p style="font-size: 0.8rem; margin-bottom: 12px;">leave a message for the terminal mainframe administrators!</p>
+  
+  <!-- guestbook submission form -->
+  <form class="guestbook-form" id="gb-form">
+    <div class="form-group">
+      <label for="gb-name">scientist alias/handle:</label>
+      <input type="text" id="gb-name" class="guestbook-input" placeholder="e.g., capsule_corp" required maxlength="30">
+    </div>
+    
+    <div class="form-group">
+      <label for="gb-mood">current network mood:</label>
+      <select id="gb-mood" class="guestbook-select">
+        <option value="🧬 exploring">🧬 exploring</option>
+        <option value="🎀 super cute">🎀 super cute</option>
+        <option value="💻 compiling">💻 compiling</option>
+        <option value="💥 powering up">💥 powering up</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="gb-msg">transmission content:</label>
+      <textarea id="gb-msg" class="guestbook-textarea" rows="3" placeholder="type your comment here..." required maxlength="250"></textarea>
+    </div>
+
+    <button type="submit" class="guestbook-submit">✦ SEND SIGNATURE ✦</button>
+  </form>
+
+  <!-- target container where log entries get injected dynamically -->
+  <div class="guestbook-logs" id="gb-entries"></div>
+</div>
+
+<!-- ■ components css styling - add to your main stylesheet or head section ■ -->
+<style>
+  .retro-box {
+    background: #f4fbf7;
+    border: 2px solid #4a90e2;
+    margin-bottom: 15px;
+    padding: 12px;
+    box-shadow: 3px 3px 0px #0b2240;
+    font-family: "Courier New", Courier, monospace;
+    color: #0b2240;
+  }
+
+  .retro-box h2 {
+    font-size: 1.1rem;
+    background: #a3e4c9;
+    color: #0b2240;
+    padding: 3px 8px;
+    margin-bottom: 10px;
+    border-bottom: 2px dashed #4a90e2;
+    display: inline-block;
+  }
+
+  .guestbook-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    padding: 12px;
+    border: 1px dotted #4a90e2;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .form-group label {
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  .guestbook-input, .guestbook-select, .guestbook-textarea {
+    padding: 6px;
+    border: 2px solid #4a90e2;
+    background: #fdfdfd;
+    color: #0b2240;
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+
+  .guestbook-input:focus, .guestbook-select:focus, .guestbook-textarea:focus {
+    outline: 2px solid #a3e4c9;
+    background: #ffffff;
+  }
+
+  .guestbook-submit {
+    background: #a3e4c9;
+    color: #0b2240;
+    border: 2px solid #0b2240;
+    padding: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #4a90e2;
+    font-family: inherit;
+  }
+
+  .guestbook-submit:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px #4a90e2;
+  }
+
+  .guestbook-logs {
+    max-height: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 5px;
+  }
+
+  .guestbook-entry {
+    background: #ffffff;
+    border: 2px solid #0b2240;
+    padding: 10px;
+    box-shadow: 2px 2px 0px #a3e4c9;
+  }
+
+  .entry-header {
+    font-size: 0.8rem;
+    border-bottom: 1px dashed #4a90e2;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    color: #555555;
+  }
+
+  .entry-name {
+    font-weight: bold;
+    color: #4a90e2;
+  }
+
+  /* styling for administrative action interface trigger options */
+  .admin-delete-btn {
+    color: #ff4500;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 8px;
+    text-decoration: underline;
+  }
+
+  .admin-delete-btn:hover {
+    color: #0b2240;
+    background: #a3e4c9;
+  }
+</style>
+
+  <!-- ■ core engine logical script - place right before your body close tag ■ -->
+<script>
+  /* target document interaction handles */
+  const guestbookForm = document.getElementById('gb-form');
+  const entriesContainer = document.getElementById('gb-entries');
+
+  /* configure your administrative clearance passcode string sequence here */
+  const adminSecretKey = "capsulecorp2000";
+
+  /* default historical entry log architecture */
+  const defaultEntries = [
+    {
+      id: 1,
+      name: "ts0955",
+      mood: "🎀 super cute",
+      message: "so cute",
+      date: "10/20/2026, 4:15 PM"
+    },
+    {
+      id: 2,
+      name: "trunks_briefs",
+      mood: "💻 compiling",
+      message: "i used a time machine to go 30 years in the past to kill frieza",
+      date: "10/22/2026, 9:30 AM"
+    }
+  ];
+
+  /* engine function to retrieve values inside local client cache */
+  function loadEntries() {
+  let saved = localStorage.getItem('lab_guestbook_logs');
+  
+  /* fix: only inject defaults if the storage key is completely null (never initialized) */
+  /* if the user deleted everything and left an empty array [], it will stay empty */
+  if (saved === null) {
+    localStorage.setItem('lab_guestbook_logs', JSON.stringify(defaultEntries));
+    saved = JSON.stringify(defaultEntries);
+  }
+  
+  const parsedEntries = JSON.parse(saved);
+  entriesContainer.innerHTML = '';
+  
+  parsedEntries.slice().reverse().forEach(entry => {
+    const entryId = entry.id ? entry.id : Date.now();
+    const entryEl = document.createElement('div');
+    entryEl.className = 'guestbook-entry';
+    entryEl.innerHTML = `
+      <div class="entry-header">
+        <span>user: <span class="entry-name">${escapeHTML(entry.name)}</span></span>
+        <span>
+          ${entry.date}
+          <button class="admin-delete-btn" onclick="deleteEntry('${entryId}')">[x]</button>
+        </span>
+      </div>
+      <p style="font-size: 0.85rem; margin-bottom: 5px;"><strong>mood:</strong> ${entry.mood}</p>
+      <p style="font-size: 0.9rem; word-break: break-word;">${escapeHTML(entry.message)}</p>
+    `;
+    entriesContainer.appendChild(entryEl);
+  });
+}
+
+
+  /* security sanitation engine to prevent structural tag breaks or cross site scripts */
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, 
+      tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag] || tag)
+    );
+  }
+
+  /* handling submission capture events safely */
+  guestbookForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const nameInput = document.getElementById('gb-name');
+    const moodInput = document.getElementById('gb-mood');
+    const msgInput = document.getElementById('gb-msg');
+    
+    const currentTimestamp = new Date().toLocaleString();
+    
+    const newEntry = {
+      id: Date.now(), /* unique numerical signature node id */
+      name: nameInput.value.trim(),
+      mood: moodInput.value,
+      message: msgInput.value.trim(),
+      date: currentTimestamp
+    };
+    
+    const currentLogs = JSON.parse(localStorage.getItem('lab_guestbook_logs')) || defaultEntries;
+    currentLogs.push(newEntry);
+    localStorage.setItem('lab_guestbook_logs', JSON.stringify(currentLogs));
+    
+    nameInput.value = '';
+    msgInput.value = '';
+    
+    loadEntries();
+  });
+
+  /* administrative verification and entry elimination routine */
+  window.deleteEntry = function(targetId) {
+    const inputPass = prompt("enter administrative terminal mainframe authorization access key:");
+    
+    /* cancel window click catch action */
+    if (inputPass === null) return;
+    
+    if (inputPass === adminSecretKey) {
+      const existingLogs = JSON.parse(localStorage.getItem('lab_guestbook_logs')) || defaultEntries;
+      
+      /* explicit type casting to numbers fixes comparison mismatch bugs */
+      const filteredLogs = existingLogs.filter(item => Number(item.id) !== Number(targetId));
+      
+      localStorage.setItem('lab_guestbook_logs', JSON.stringify(filteredLogs));
+      alert("transmission core records updated successfully! node wiped.");
+      loadEntries();
+    } else {
+      alert("access denied: signature integrity check validation failed.");
+    }
+  };
+
+  /* initialize client side reading arrays at boot time */
+  loadEntries();
+</script>
+
+
+
+
+
+
+
+      </main>
+
+    </div>
+
+    <!-- lower baseline node -->
+    <footer style="margin-top: 15px; border-top: 2px dashed #4a90e2; padding-top: 8px; text-align: center; font-size: 0.75rem;">
+      <p>© 2026. optimization intended for internet explorer 6.0 and modern mobile systems!</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
+
